@@ -4,8 +4,12 @@
 
 > **Informasi Kelompok**
 > - **Kelompok**: Kelompok 2
-> - **Anggota**: *(Isi Nama & NIM Anggota Kelompok 2)*
-> - **Mata Kuliah**: *(Isi Nama Mata Kuliah)*
+> - **Anggota**:
+*1. Fadhlulloh Yusron Almanshurin*
+*2. Clara Ganesia*
+*3. Melda Dali*
+*4. Andi Hani Tuzlimatul Izzati*
+> - **Mata Kuliah**: *Pemprograman Berbasis Fremwork*
 > - **Dosen Pengampu**: *(Isi Nama Dosen)*
 
 ---
