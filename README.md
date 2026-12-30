@@ -1,69 +1,124 @@
-# CodeIgniter 4 Application Starter
+# StayEase Hotel — Sistem Manajemen Reservasi Hotel
 
-## What is CodeIgniter?
+**StayEase Hotel** adalah aplikasi web manajemen operasional dan reservasi hotel berbasis **CodeIgniter 4** dan **Bootstrap 5**. Aplikasi ini dirancang untuk membantu staf hotel (`Admin` dan `Petugas`) mengelola data kamar, data tamu, pemesanan kamar (reservasi), serta akun pengguna secara terpusat dan aman.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+> **Informasi Kelompok**
+> - **Kelompok**: Kelompok 2
+> - **Anggota**: *(Isi Nama & NIM Anggota Kelompok 2)*
+> - **Mata Kuliah**: *(Isi Nama Mata Kuliah)*
+> - **Dosen Pengampu**: *(Isi Nama Dosen)*
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+---
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Fitur Utama
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+1. **Autentikasi & Hak Akses (RBAC)**
+   - Login & Logout berbasis session dengan password hashing (`bcrypt`).
+   - Pembatasan akses berdasarkan role (`admin` dan `petugas`) menggunakan `AuthFilter`.
+   - Proteksi **CSRF** global pada seluruh form dan **XSS escaping** pada tampilan.
+2. **Dashboard Real-Time**
+   - Menampilkan ringkasan statistik langsung dari database: **Total Kamar**, **Total Reservasi**, **Total Tamu**, dan **Kamar Tersedia**.
+3. **Manajemen Data Kamar (CRUD)**
+   - Tambah, ubah, dan hapus data kamar (nomor kamar unik, tipe kamar, harga per malam, kapasitas, dan status: `Tersedia`, `Terisi`, `Perawatan`).
+4. **Manajemen Data Tamu (CRUD)**
+   - Tambah, ubah, dan hapus data profil tamu (nama, nomor telepon, email, dan alamat).
+5. **Manajemen Reservasi (CRUD)**
+   - Pembuatan dan pengelolaan reservasi yang terhubung ke data Tamu dan Kamar.
+   - Validasi tanggal `check_out > check_in` dan perhitungan **Total Harga** otomatis di sisi server (`jumlah malam × harga kamar`).
+   - Dukungan status reservasi: `Menunggu`, `Dikonfirmasi`, `Selesai`, dan `Dibatalkan`.
+6. **Account Manager (Khusus Admin)**
+   - Pengelolaan akun pengguna sistem (`admin` / `petugas`) beserta status aktif/nonaktif.
 
-## Installation & updates
+---
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## Teknologi yang Digunakan
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+- **Backend**: PHP 8.2+ & CodeIgniter `^4.7`
+- **Database**: MySQL / MariaDB (serta SQLite3 in-memory untuk pengujian otomatis)
+- **Frontend**: Bootstrap `5.3.3` & Bootstrap Icons `1.11.3`
+- **Testing**: PHPUnit `^10.5`
 
-## Setup
+---
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## Struktur Database
 
-## Important Change with index.php
+Aplikasi menggunakan 4 tabel utama yang dikelola melalui **CodeIgniter Migrations**:
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+- `users` — Menyimpan akun pengguna (`nama`, `username`, `password`, `role`, `status`)
+- `kamar` — Menyimpan daftar kamar hotel (`nomor_kamar`, `tipe_kamar`, `harga`, `kapasitas`, `status`)
+- `tamu` — Menyimpan data tamu (`nama`, `no_telepon`, `email`, `alamat`)
+- `reservasi` — Menyimpan transaksi pemesanan (`kode_reservasi`, `tamu_id`, `kamar_id`, `check_in`, `check_out`, `total_harga`, `status`)
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+---
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Cara Instalasi & Menjalankan Secara Lokal
 
-## Repository Management
+### Prasyarat
+- PHP >= 8.2 (disarankan melalui XAMPP / Laragon dengan ekstensi `intl`, `mbstring`, `mysqli`)
+- Composer
+- MySQL / MariaDB
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### Langkah-langkah
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+1. **Clone repository & masuk ke folder proyek**
+   ```bash
+   git clone <url-repository-anda>
+   cd Kelompok-2_Project_ReservasiHotel
+   ```
 
-## Server Requirements
+2. **Install dependensi PHP**
+   ```bash
+   composer install
+   ```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+3. **Konfigurasi Environment (`.env`)**
+   Pastikan file `.env` sudah dikonfigurasi dengan database lokal Anda:
+   ```ini
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+   database.default.hostname = localhost
+   database.default.database = stayease_hotel
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   database.default.port = 3306
+   ```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+4. **Buat Database, Jalankan Migrasi, & Seeder**
+   Pastikan service MySQL sudah berjalan, lalu jalankan perintah berikut:
+   ```bash
+   php spark db:create stayease_hotel
+   php spark migrate --all
+   php spark db:seed InitialDataSeeder
+   ```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+5. **Jalankan Server Pengembangan**
+   ```bash
+   php spark serve
+   ```
+   Buka browser dan akses `http://localhost:8080`.
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+---
+
+## Akun Login Default
+
+Setelah menjalankan `InitialDataSeeder` (atau `UsersSeeder`), gunakan akun berikut untuk masuk:
+- **Username**: `admin`
+- **Password**: `GantiPasswordIni123!`
+
+---
+
+## Menjalankan Pengujian Otomatis (PHPUnit)
+
+Untuk menjalankan *feature test* (menggunakan SQLite3 in-memory sehingga tidak mengganggu database MySQL utama):
+
+```bash
+php -d extension=sqlite3 vendor/phpunit/phpunit/phpunit -c phpunit.dist.xml tests/feature/StayEaseTest.php
+```
+
+---
+
+## Dokumentasi Tambahan
+
+Penjelasan teknis lengkap mengenai daftar perubahan dan materi presentasi untuk dosen tersedia pada file [PENJELASAN_DOSEN.md](PENJELASAN_DOSEN.md).

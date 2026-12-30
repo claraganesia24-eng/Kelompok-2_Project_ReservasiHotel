@@ -65,6 +65,18 @@
     <h5 class="fw-bold mb-1">Selamat Datang!</h5>
     <p class="text-muted mb-4">Silakan login untuk melanjutkan.</p>
 
+    <?php if (session()->getFlashdata('error')): ?>
+        <div class="alert alert-danger py-2 small" role="alert">
+            <?= esc(session()->getFlashdata('error')) ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('success')): ?>
+        <div class="alert alert-success py-2 small" role="alert">
+            <?= esc(session()->getFlashdata('success')) ?>
+        </div>
+    <?php endif; ?>
+
     <form action="<?= base_url('login') ?>" method="post">
 
         <?= csrf_field() ?>

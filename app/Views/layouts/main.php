@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $title ?? 'StayEase Hotel' ?></title>
+    <title><?= esc($title ?? 'StayEase Hotel') ?></title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -81,6 +81,8 @@
 
 <body>
 
+<?php $currentUri = trim(uri_string(), '/'); ?>
+
 <div class="sidebar">
     <div class="brand">
         <i class="bi bi-buildings"></i> StayEase
@@ -88,23 +90,25 @@
 
     <small class="text-secondary">MENU UTAMA</small>
 
-    <a href="<?= base_url('dashboard') ?>">
+    <a href="<?= base_url('dashboard') ?>" class="<?= ($currentUri === '' || $currentUri === 'dashboard') ? 'active' : '' ?>">
         <i class="bi bi-grid me-2"></i> Dashboard
     </a>
 
-    <a href="<?= base_url('account') ?>">
-        <i class="bi bi-people me-2"></i> Account Manager
-    </a>
+    <?php if (session()->get('role') === 'admin'): ?>
+        <a href="<?= base_url('account') ?>" class="<?= str_starts_with($currentUri, 'account') ? 'active' : '' ?>">
+            <i class="bi bi-people me-2"></i> Account Manager
+        </a>
+    <?php endif; ?>
 
-    <a href="<?= base_url('kamar') ?>">
+    <a href="<?= base_url('kamar') ?>" class="<?= str_starts_with($currentUri, 'kamar') ? 'active' : '' ?>">
         <i class="bi bi-door-closed me-2"></i> Data Kamar
     </a>
 
-    <a href="<?= base_url('tamu') ?>">
+    <a href="<?= base_url('tamu') ?>" class="<?= str_starts_with($currentUri, 'tamu') ? 'active' : '' ?>">
         <i class="bi bi-person-vcard me-2"></i> Data Tamu
     </a>
 
-    <a href="<?= base_url('reservasi') ?>">
+    <a href="<?= base_url('reservasi') ?>" class="<?= str_starts_with($currentUri, 'reservasi') ? 'active' : '' ?>">
         <i class="bi bi-calendar-check me-2"></i> Reservasi
     </a>
 
@@ -119,14 +123,30 @@
 
     <div class="topbar d-flex justify-content-between align-items-center">
         <div>
-            <h5 class="mb-0"><?= $title ?? 'Dashboard' ?></h5>
+            <h5 class="mb-0"><?= esc($title ?? 'Dashboard') ?></h5>
             <small class="text-muted">Hotel Reservation Management System</small>
         </div>
 
         <span class="badge text-bg-light p-2">
-            <i class="bi bi-person-circle"></i> Admin
+            <i class="bi bi-person-circle me-1"></i>
+            <?= esc(session()->get('nama') ?? 'Admin') ?>
+            (<?= esc(ucfirst((string) (session()->get('role') ?? 'admin'))) ?>)
         </span>
     </div>
+
+    <?php if (session()->getFlashdata('success')): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <?= esc(session()->getFlashdata('success')) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('error')): ?>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <?= esc(session()->getFlashdata('error')) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
 
     <?= $this->renderSection('content') ?>
 
@@ -136,5 +156,6 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
