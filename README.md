@@ -10,7 +10,7 @@
 *3. Melda Dali*
 *4. Andi Hani Tuzlimatul Izzati*
 > - **Mata Kuliah**: *Pemprograman Berbasis Fremwork*
-> - **Dosen Pengampu**: *(Isi Nama Dosen)*
+> - **Dosen Pengampu**: *ZELLI GHEA MARDI ANUGRAH, S.Kom*
 
 ---
 
